@@ -39,7 +39,7 @@ Add to your MCP servers configuration (adjust the config folder for your OS):
         "sheets": {
             "command": "docker",
             "args": ["run", "-i", "--rm",
-                "-v", "C:\Users\<you>\AppData\Roaming\excel-mcp-server:/config/excel-mcp-server",
+                "-v", "C:\\Users\\<you>\\AppData\\Roaming\\excel-mcp-server:/config/excel-mcp-server",
                 "sheets-mcp-server"],
             "env": {}
         }
