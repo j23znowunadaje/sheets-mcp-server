@@ -14,12 +14,12 @@ type PagingStrategy interface {
 // ExcelizeFixedSizePagingStrategy は固定サイズでページング範囲を計算する戦略
 type ExcelizeFixedSizePagingStrategy struct {
 	pageSize  int
-	worksheet *ExcelizeWorksheet
+	worksheet Worksheet
 	dimension string
 }
 
 // NewExcelizeFixedSizePagingStrategy は新しいFixedSizePagingStrategyインスタンスを生成する
-func NewExcelizeFixedSizePagingStrategy(pageSize int, worksheet *ExcelizeWorksheet) (*ExcelizeFixedSizePagingStrategy, error) {
+func NewExcelizeFixedSizePagingStrategy(pageSize int, worksheet Worksheet) (*ExcelizeFixedSizePagingStrategy, error) {
 	if pageSize <= 0 {
 		pageSize = 5000 // デフォルト値
 	}

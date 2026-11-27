@@ -96,6 +96,10 @@ type FillStyle struct {
 // It first tries to open the file using OLE automation, and if that fails,
 // it tries to using the excelize library.
 func OpenFile(absoluteFilePath string) (Excel, func(), error) {
+	if IsGoogleSheetsURL(absoluteFilePath) {
+		g, err := NewGoogleSheetsExcel(absoluteFilePath)
+		return g, func() {}, err
+	}
 	ole, releaseFn, err := NewExcelOle(absoluteFilePath)
 	if err == nil {
 		return ole, releaseFn, nil

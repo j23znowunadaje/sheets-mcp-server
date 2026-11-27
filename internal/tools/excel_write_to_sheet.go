@@ -33,7 +33,7 @@ func AddExcelWriteToSheetTool(server *server.MCPServer) {
 		mcp.WithDescription("Write values to the Excel sheet"),
 		mcp.WithString("fileAbsolutePath",
 			mcp.Required(),
-			mcp.Description("Absolute path to the Excel file"),
+			mcp.Description("Absolute path to the Excel file, or a Google Sheets URL (https://docs.google.com/spreadsheets/d/...)"),
 		),
 		mcp.WithString("sheetName",
 			mcp.Required(),

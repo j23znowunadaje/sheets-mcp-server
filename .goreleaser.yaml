@@ -11,6 +11,11 @@ builds:
   - env:
       - CGO_ENABLED=0
     main: ./cmd/excel-mcp-server/main.go
+    # bakes the Google OAuth desktop client into release binaries (empty when the env vars are not set)
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+      - -X github.com/negokaz/excel-mcp-server/internal/excel.googleClientID={{ index .Env "GOOGLE_OAUTH_CLIENT_ID" }}
+      - -X github.com/negokaz/excel-mcp-server/internal/excel.googleClientSecret={{ index .Env "GOOGLE_OAUTH_CLIENT_SECRET" }}
     goos:
       - linux
       - windows

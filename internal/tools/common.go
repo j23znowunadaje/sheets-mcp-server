@@ -432,8 +432,8 @@ func createHTMLTableWithStyle(startCol int, startRow int, endCol int, endRow int
 func AbsolutePathTest() z.Test[*string] {
 	return z.Test[*string]{
 		Func: func(path *string, ctx z.Ctx) {
-			if !filepath.IsAbs(*path) {
-				ctx.AddIssue(ctx.Issue().SetMessage(fmt.Sprintf("Path '%s' is not absolute", *path)))
+			if !filepath.IsAbs(*path) && !excel.IsGoogleSheetsURL(*path) {
+				ctx.AddIssue(ctx.Issue().SetMessage(fmt.Sprintf("Path '%s' is neither an absolute path nor a Google Sheets URL", *path)))
 			}
 		},
 	}
