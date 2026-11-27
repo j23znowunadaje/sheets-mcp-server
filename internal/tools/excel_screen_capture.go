@@ -50,6 +50,9 @@ func handleScreenCapture(ctx context.Context, request mcp.CallToolRequest) (*mcp
 }
 
 func readSheetImage(fileAbsolutePath string, sheetName string, rangeStr string) (*mcp.CallToolResult, error) {
+	if excel.IsGoogleSheetsURL(fileAbsolutePath) {
+		return imcp.NewToolResultInvalidArgumentError("screen capture is not supported for Google Sheets; use excel_read_sheet"), nil
+	}
 	workbook, releaseWorkbook, err := excel.NewExcelOle(fileAbsolutePath)
 	defer releaseWorkbook()
 	if err != nil {
