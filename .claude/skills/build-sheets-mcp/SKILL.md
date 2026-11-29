@@ -33,8 +33,11 @@ mapping and write buffering. They need no network.
 ## 2b. Docker image (what Claude Code and Claude Desktop currently run)
 
 ```
-docker build -f Dockerfile.local -t sheets-mcp-server .
+$v = git describe --always --dirty
+docker build -f Dockerfile.local --build-arg VERSION=$v -t sheets-mcp-server -t sheets-mcp-server:$v .
 ```
+
+The version (git hash, `-dirty` if uncommitted) is in the image tag/label (`docker image inspect sheets-mcp-server --format "{{.Config.Labels}}"`); commit before building so the hash is clean.
 
 Registered as `sheets`: `docker run -i --rm -v <APPDATA>\excel-mcp-server:/config/excel-mcp-server sheets-mcp-server`.
 Rebuild the image after code changes; restart Claude Desktop from the tray to pick it up.

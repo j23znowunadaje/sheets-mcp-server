@@ -1,12 +1,15 @@
 # Linux build of the server for local use via `docker run -i`; avoids Avast holding unsigned Windows builds.
 FROM golang:1.26 AS build
 WORKDIR /src
+ARG VERSION=dev
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 go build -ldflags "-s -w" -o /sheets-mcp-server ./cmd/excel-mcp-server
+RUN CGO_ENABLED=0 go build -ldflags "-s -w -X main.version=${VERSION}" -o /sheets-mcp-server ./cmd/excel-mcp-server
 
 FROM gcr.io/distroless/static-debian12
+ARG VERSION=dev
+LABEL org.opencontainers.image.version=${VERSION}
 COPY --from=build /sheets-mcp-server /sheets-mcp-server
 # Google credentials (client_secret.json, google-token.json) are mounted here
 ENV XDG_CONFIG_HOME=/config

@@ -28,7 +28,7 @@ The fork is not published to NPM (`@negokaz/excel-mcp-server` is the upstream pa
 ```bash
 git clone https://github.com/j23znowunadaje/sheets-mcp-server.git
 cd sheets-mcp-server
-docker build -f Dockerfile.local -t sheets-mcp-server .
+docker build -f Dockerfile.local --build-arg VERSION=$(git describe --always --dirty) -t sheets-mcp-server .
 ```
 
 Add to your MCP servers configuration (adjust the config folder for your OS):
